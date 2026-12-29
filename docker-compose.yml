@@ -1,0 +1,16 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.7.6
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      OPENWEATHER_API_KEY: "${OPENWEATHER_API_KEY:-}"
+      WEBHOOK_URL: "${WEBHOOK_URL:-http://localhost:5678/}"
+      N8N_PROXY_HOPS: "${N8N_PROXY_HOPS:-0}"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
